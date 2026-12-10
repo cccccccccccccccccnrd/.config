@@ -35,7 +35,8 @@ alt - d : yabai -m window --toggle split
 # alt - x : yabai -m space --mirror x-axis
 
 alt - return : $HOME/.config/scripts/open-on-cursor-display.sh open -na "Ghostty"
-# Option+Shift+Enter is handled by Ghostty as a global quick terminal keybind.
+# Option+Shift+Enter shows Spotifast floating on top; press again to hide it.
+alt + shift - return : $HOME/.config/yabai/scripts/toggle_spotifast.sh
 # alt + shift - return : $HOME/.config/yabai/scripts/open_ghostty_pi.sh
 # option + , applies a random Ghostty theme to the focused Ghostty terminal
 alt - 0x2B : $HOME/.config/scripts/ghostty-focused-random-theme.sh

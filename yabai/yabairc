@@ -29,6 +29,8 @@ yabai -m rule --add app="^Docker Desktop$" manage=off
 yabai -m rule --add app="^DevUtils$" manage=off
 yabai -m rule --add app="^FaceTime$" manage=off
 yabai -m rule --add app="^overlay$" manage=off
+# Spotifast always floats, above tiled windows. Toggled with Option+Shift+Enter (skhd).
+yabai -m rule --add app="^Spotifast$" manage=off sub-layer=above
 
 # JankyBorders configuration is versioned in ../borders/bordersrc.
 # Install with: brew tap FelixKratz/formulae && brew install borders

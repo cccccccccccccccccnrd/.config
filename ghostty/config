@@ -52,8 +52,7 @@ theme = max
 font-family = Comic Code
 quit-after-last-window-closed = true
 
-# Toggle Ghostty's quick terminal from anywhere with Option+Shift+Enter.
-# The quick terminal preserves state, so repeated presses show/hide the same terminal.
-keybind = global:alt+shift+enter=toggle_quick_terminal
+# Option+Shift+Enter now toggles Spotifast (skhd), so the quick terminal has no global key.
+# keybind = global:alt+shift+enter=toggle_quick_terminal
 quick-terminal-autohide = false
 quick-terminal-screen = mouse
