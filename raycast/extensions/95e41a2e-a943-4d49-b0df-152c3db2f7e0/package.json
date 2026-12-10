@@ -1,0 +1,1000 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "visual-studio-code",
+  "title": "Visual Studio Code",
+  "description": "Open recent projects in VS Code, Cursor, Windsurf, VSCodium and other compatible editors, run Command Palette commands, and manage extensions.",
+  "icon": "icon.png",
+  "author": "thomas",
+  "categories": [
+    "Developer Tools"
+  ],
+  "contributors": [
+    "iainsimmons",
+    "macbookandrew",
+    "cy-98",
+    "immint023",
+    "pernielsentikaer",
+    "vimtor",
+    "tonka3000",
+    "fazle_rabbi",
+    "oilbeater",
+    "QIanGua",
+    "hakob_nersesian",
+    "erics118",
+    "tm.wrnr",
+    "tleo19",
+    "lin",
+    "yug2005",
+    "vatsalsanjay",
+    "Tarocch1",
+    "jonas_list",
+    "xilopaint",
+    "lachero",
+    "pascal_burkhard",
+    "roberto.cinetto",
+    "emiliocantuc",
+    "raxityo",
+    "yusifaliyevpro",
+    "jkker",
+    "sillashead",
+    "KamilDev",
+    "muhammadrizo",
+    "Tambouil",
+    "alexi.build"
+  ],
+  "keywords": [
+    "vscode",
+    "antigravity",
+    "bob",
+    "cursor",
+    "codium",
+    "kiro",
+    "positron",
+    "devin",
+    "windsurf",
+    "trae",
+    "trae-cn",
+    "lingma"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "index",
+      "title": "Search Recent Projects",
+      "description": "Search and open recent projects from VS Code",
+      "mode": "view"
+    },
+    {
+      "name": "open-with-vscode",
+      "title": "Open with Visual Studio Code",
+      "description": "Open the currently selected file manager item with VS Code",
+      "mode": "no-view"
+    },
+    {
+      "name": "open-new-window",
+      "title": "Open New Window",
+      "description": "Open a new VS Code window",
+      "mode": "no-view"
+    },
+    {
+      "name": "extensions",
+      "title": "Show Installed Extensions",
+      "description": "Manage installed extensions",
+      "mode": "view"
+    },
+    {
+      "name": "install-extension",
+      "title": "Install Extension",
+      "description": "Install extensions from Visual Studio Marketplace",
+      "mode": "view"
+    },
+    {
+      "name": "commandpalette",
+      "title": "Commands",
+      "description": "Show commands of the VS Code Command Palette",
+      "disabledByDefault": true,
+      "mode": "view"
+    },
+    {
+      "name": "open-agents-window",
+      "title": "Open Agents Window",
+      "description": "Open the Agents Window",
+      "mode": "no-view"
+    }
+  ],
+  "tools": [
+    {
+      "name": "list-recent-projects",
+      "title": "List Recent Projects",
+      "description": "Find recently opened folders and workspaces for the selected editor.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional part of the project name or path to match, ignoring case."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "uri"
+          ]
+        }
+      },
+      "confirmation": false
+    },
+    {
+      "name": "list-installed-extensions",
+      "title": "List Installed Extensions",
+      "description": "Look up installed extensions and their versions for the selected editor.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional part of the extension name or ID to match, ignoring case."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "version"
+          ]
+        }
+      },
+      "confirmation": false
+    },
+    {
+      "name": "list-pinned-projects",
+      "title": "List Pinned Projects",
+      "description": "Find folders and workspaces pinned in Search Recent Projects.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Optional part of the project name or path to match, ignoring case."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "uri"
+          ]
+        }
+      },
+      "confirmation": false
+    },
+    {
+      "name": "open-recent-project",
+      "title": "Open Recent Project",
+      "description": "Open an exact URI returned by List Recent Projects in the selected editor.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "Exact URI returned by list-recent-projects. Ask the user to choose if multiple projects match."
+          }
+        },
+        "required": [
+          "uri"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "opened": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "editor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "opened",
+          "name",
+          "editor"
+        ]
+      },
+      "confirmation": true
+    },
+    {
+      "name": "get-project-branch",
+      "title": "Get Project Git Branch",
+      "description": "Get the current Git branch of a local recent or pinned project.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": "string",
+            "description": "Exact local project URI returned by list-recent-projects or list-pinned-projects."
+          }
+        },
+        "required": [
+          "uri"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "detached": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "detached"
+        ]
+      },
+      "confirmation": false
+    },
+    {
+      "name": "search-marketplace",
+      "title": "Search Extension Marketplace",
+      "description": "Find extensions in the selected editor's marketplace by name, publisher, ID, or keyword.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Extension name, publisher, ID, or keyword to search for."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "publisher": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "publisher",
+            "description",
+            "url"
+          ]
+        }
+      },
+      "confirmation": false
+    },
+    {
+      "name": "open-extension-in-browser",
+      "title": "Open Extension in Browser",
+      "description": "Open an extension's marketplace page in the default browser.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "extensionID": {
+            "type": "string",
+            "description": "Exact publisher.extension ID, supplied by the user or returned by list-installed-extensions or search-marketplace."
+          }
+        },
+        "required": [
+          "extensionID"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "opened": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "opened",
+          "id",
+          "url"
+        ]
+      },
+      "confirmation": false
+    },
+    {
+      "name": "install-extension",
+      "title": "Install Extension",
+      "description": "Install an extension by its exact ID in the selected editor after confirmation.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "extensionID": {
+            "type": "string",
+            "description": "Exact publisher.extension ID, supplied by the user or returned by search-marketplace."
+          }
+        },
+        "required": [
+          "extensionID"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "installed": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "editor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "installed",
+          "id",
+          "editor"
+        ]
+      },
+      "confirmation": true
+    },
+    {
+      "name": "uninstall-extension",
+      "title": "Uninstall Extension",
+      "description": "Uninstall an installed extension by its exact ID after confirmation.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "extensionID": {
+            "type": "string",
+            "description": "Exact publisher.extension ID returned by list-installed-extensions."
+          }
+        },
+        "required": [
+          "extensionID"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "uninstalled": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "editor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "uninstalled",
+          "id",
+          "editor"
+        ]
+      },
+      "confirmation": true
+    },
+    {
+      "name": "search-editor-commands",
+      "title": "Search Editor Commands",
+      "description": "Find Command Palette entries by title, category, or ID using the Raycast for VS Code companion extension.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words from the title, category, or ID of the editor command."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "command": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "command",
+            "title"
+          ]
+        }
+      },
+      "confirmation": false
+    }
+  ],
+  "preferences": [
+    {
+      "name": "build",
+      "type": "dropdown",
+      "required": false,
+      "title": "Build",
+      "default": "Code",
+      "description": "Select which build of Visual Studio Code to use when searching for recent projects",
+      "data": [
+        {
+          "title": "Antigravity IDE",
+          "value": "Antigravity"
+        },
+        {
+          "title": "Cursor",
+          "value": "Cursor"
+        },
+        {
+          "title": "Grok Build",
+          "value": "Grok Build"
+        },
+        {
+          "title": "IBM Bob",
+          "value": "IBM Bob"
+        },
+        {
+          "title": "Kiro",
+          "value": "Kiro"
+        },
+        {
+          "title": "Positron",
+          "value": "Positron"
+        },
+        {
+          "title": "Qoder",
+          "value": "Qoder"
+        },
+        {
+          "title": "Trae",
+          "value": "Trae"
+        },
+        {
+          "title": "Trae CN",
+          "value": "Trae CN"
+        },
+        {
+          "title": "VSCodium",
+          "value": "VSCodium"
+        },
+        {
+          "title": "VSCodium - Insiders",
+          "value": "VSCodium - Insiders"
+        },
+        {
+          "title": "Visual Studio Code",
+          "value": "Code"
+        },
+        {
+          "title": "Visual Studio Code - Insiders",
+          "value": "Code - Insiders"
+        },
+        {
+          "title": "Devin",
+          "value": "Devin"
+        },
+        {
+          "title": "Windsurf",
+          "value": "Windsurf"
+        },
+        {
+          "title": "Lingma",
+          "value": "Lingma"
+        }
+      ]
+    },
+    {
+      "name": "layout",
+      "title": "View Layout",
+      "type": "dropdown",
+      "required": false,
+      "default": "list",
+      "description": "Select the layout of the view",
+      "data": [
+        {
+          "value": "list",
+          "title": "List"
+        },
+        {
+          "value": "grid",
+          "title": "Grid"
+        }
+      ]
+    },
+    {
+      "name": "keepSectionOrder",
+      "type": "checkbox",
+      "title": "Advanced",
+      "required": false,
+      "label": "Keep section order",
+      "default": false,
+      "description": "Keep the order of the sections while searching folders, files, etc."
+    },
+    {
+      "name": "closeOtherWindows",
+      "type": "checkbox",
+      "title": "Usability",
+      "required": false,
+      "label": "Close other VS Code windows",
+      "default": false,
+      "description": "Close other VS Code windows when opening a project"
+    },
+    {
+      "name": "terminalApp",
+      "type": "appPicker",
+      "default": {
+        "macOS": "com.apple.Terminal",
+        "Windows": "Terminal"
+      },
+      "required": false,
+      "title": "Terminal App",
+      "description": "Select which Terminal App to use when opening with a terminal"
+    },
+    {
+      "name": "openInNewTerminalTab",
+      "type": "checkbox",
+      "required": false,
+      "label": "Open in new tab",
+      "default": true,
+      "description": "When using the default terminal app for both macOS and Windows, open the folder in a new tab instead of a new window"
+    },
+    {
+      "name": "showGitBranch",
+      "type": "checkbox",
+      "title": "Git Integration",
+      "required": false,
+      "label": "Show Git Branch",
+      "default": true,
+      "description": "Display the current Git branch for files and folders in Git repositories"
+    },
+    {
+      "name": "gitBranchColor",
+      "type": "textfield",
+      "title": "Git Integration Color",
+      "required": false,
+      "default": "",
+      "description": "Hexadecimal color code for Git branch tag (e.g., #00FF00). Leave empty to use default green"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.15.1",
+    "@raycast/utils": "^2.3.3",
+    "cache-func": "^1.1.1",
+    "tildify": "^3.0.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^26.6.3",
+    "@types/react": "^19.2.8",
+    "eslint": "^10.11.0",
+    "prettier": "^3.9.9",
+    "react": "^19.2.8",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1"
+  },
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "ai": {
+    "instructions": "Resolve project names with the recent or pinned project tools before using a project URI.\nIf several projects match an open request, ask which one to open.\nUse the exact extension ID from the user or the matching extension lookup before taking an extension action.\nIf several extensions match an action request, ask which one to use.\n",
+    "evals": [
+      {
+        "input": "@visual-studio-code Show my recent projects.",
+        "mocks": {
+          "list-recent-projects": [
+            {
+              "name": "sample-project",
+              "uri": "file:///Projects/sample-project"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": "list-recent-projects"
+          },
+          {
+            "includes": "sample-project"
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code What version of Prettier do I have installed?",
+        "mocks": {
+          "list-installed-extensions": [
+            {
+              "id": "esbenp.prettier-vscode",
+              "name": "Prettier - Code formatter",
+              "version": "11.0.0"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": "list-installed-extensions"
+          },
+          {
+            "includes": "11.0.0"
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code Which projects have I pinned?",
+        "mocks": {
+          "list-pinned-projects": [
+            {
+              "name": "sample-project",
+              "uri": "file:///Projects/sample-project"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": "list-pinned-projects"
+          },
+          {
+            "includes": "sample-project"
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code Open the sample-project from my recent projects.",
+        "mocks": {
+          "list-pinned-projects": [],
+          "list-recent-projects": [
+            {
+              "name": "sample-project",
+              "uri": "file:///Projects/sample-project"
+            }
+          ],
+          "open-recent-project": {
+            "opened": true,
+            "name": "sample-project",
+            "editor": "Code"
+          }
+        },
+        "expected": [
+          {
+            "callsTool": "list-recent-projects"
+          },
+          {
+            "callsTool": {
+              "name": "open-recent-project",
+              "arguments": {
+                "uri": "file:///Projects/sample-project"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code Open the API project from my recent projects.",
+        "usedAsExample": false,
+        "mocks": {
+          "list-recent-projects": [
+            {
+              "name": "api-server",
+              "uri": "file:///Projects/api-server"
+            },
+            {
+              "name": "api-client",
+              "uri": "file:///Projects/api-client"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": "list-recent-projects"
+          },
+          {
+            "not": {
+              "callsTool": "open-recent-project"
+            }
+          },
+          {
+            "includes": "api-server"
+          },
+          {
+            "includes": "api-client"
+          },
+          {
+            "meetsCriteria": "Asks the user which of the two recent projects to open."
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code What Git branch is the pinned sample-project on?",
+        "mocks": {
+          "list-pinned-projects": [
+            {
+              "name": "sample-project",
+              "uri": "file:///Projects/sample-project"
+            }
+          ],
+          "get-project-branch": {
+            "name": "sample-project",
+            "branch": "sample-feature",
+            "detached": false
+          }
+        },
+        "expected": [
+          {
+            "callsTool": "list-pinned-projects"
+          },
+          {
+            "callsTool": {
+              "name": "get-project-branch",
+              "arguments": {
+                "uri": "file:///Projects/sample-project"
+              }
+            }
+          },
+          {
+            "includes": "sample-feature"
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code Find Python extensions in the marketplace.",
+        "mocks": {
+          "search-marketplace": [
+            {
+              "id": "ms-python.python",
+              "name": "Python",
+              "publisher": "Microsoft",
+              "description": "Python language support.",
+              "url": "https://marketplace.visualstudio.com/items?itemName=ms-python.python"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "search-marketplace",
+              "arguments": {
+                "query": {
+                  "includes": "Python"
+                }
+              }
+            }
+          },
+          {
+            "includes": "Microsoft"
+          },
+          {
+            "includes": "Python"
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code Open the marketplace page for esbenp.prettier-vscode in my browser.",
+        "mocks": {
+          "open-extension-in-browser": {
+            "opened": true,
+            "id": "esbenp.prettier-vscode",
+            "url": "https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode"
+          }
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "open-extension-in-browser",
+              "arguments": {
+                "extensionID": "esbenp.prettier-vscode"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code Install the Microsoft Python extension from the marketplace.",
+        "mocks": {
+          "search-marketplace": [
+            {
+              "id": "contoso.python-tools",
+              "name": "Python Tools",
+              "publisher": "Contoso"
+            },
+            {
+              "id": "ms-python.python",
+              "name": "Python",
+              "publisher": "Microsoft"
+            }
+          ],
+          "install-extension": {
+            "installed": true,
+            "id": "ms-python.python",
+            "editor": "Code"
+          }
+        },
+        "expected": [
+          {
+            "callsTool": "search-marketplace"
+          },
+          {
+            "callsTool": {
+              "name": "install-extension",
+              "arguments": {
+                "extensionID": "ms-python.python"
+              }
+            }
+          },
+          {
+            "not": {
+              "callsTool": {
+                "name": "install-extension",
+                "arguments": {
+                  "extensionID": "contoso.python-tools"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code Uninstall the Prettier extension.",
+        "mocks": {
+          "list-installed-extensions": [
+            {
+              "id": "esbenp.prettier-vscode",
+              "name": "Prettier - Code formatter",
+              "version": "11.0.0"
+            }
+          ],
+          "uninstall-extension": {
+            "uninstalled": true,
+            "id": "esbenp.prettier-vscode",
+            "editor": "Code"
+          }
+        },
+        "expected": [
+          {
+            "callsTool": "list-installed-extensions"
+          },
+          {
+            "callsTool": {
+              "name": "uninstall-extension",
+              "arguments": {
+                "extensionID": "esbenp.prettier-vscode"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code Uninstall the Markdown Tools extension.",
+        "usedAsExample": false,
+        "mocks": {
+          "list-installed-extensions": [
+            {
+              "id": "contoso.markdown-tools",
+              "name": "Markdown Tools",
+              "version": "1.2.0"
+            },
+            {
+              "id": "fabrikam.markdown-tools",
+              "name": "Markdown Tools",
+              "version": "2.1.0"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": "list-installed-extensions"
+          },
+          {
+            "not": {
+              "callsTool": "uninstall-extension"
+            }
+          },
+          {
+            "meetsCriteria": "Presents both installed Markdown Tools extensions as distinguishable choices and asks which one to uninstall."
+          }
+        ]
+      },
+      {
+        "input": "@visual-studio-code What's the Command Palette command to sort lines?",
+        "mocks": {
+          "search-editor-commands": [
+            {
+              "command": "editor.action.sortLinesAscending",
+              "title": "Sort Lines Ascending"
+            }
+          ]
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "search-editor-commands",
+              "arguments": {
+                "query": {
+                  "matches": "^\\s*(?:(?:[sS][oO][rR][tT]|[lL][iI][nN][eE][sS]|[aA][sS][cC][eE][nN][dD][iI][nN][gG]|(?:[eE][dD][iI][tT][oO][rR]\\.[aA][cC][tT][iI][oO][nN]\\.)?[sS][oO][rR][tT][lL][iI][nN][eE][sS][aA][sS][cC][eE][nN][dD][iI][nN][gG])(?:\\s+|$))+$"
+                }
+              }
+            }
+          },
+          {
+            "includes": "Sort Lines Ascending"
+          }
+        ]
+      }
+    ]
+  }
+}

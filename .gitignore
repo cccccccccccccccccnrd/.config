@@ -15,3 +15,21 @@ zsh/*.local.zsh
 .pi/agent/bin/
 .pi/agent/npm/
 .pi/agent/git/
+
+# Secrets
+gitlab-token
+*/gitlab-token
+gh/hosts.yml
+
+# Installed packages, caches, logs, backups
+node_modules/
+*.log
+opencode.backup-*/
+raycast/node-compile-cache/
+
+# App runtime state (ovis: 1.6G of bundles, ssh hosts, nested git repos)
+ovis/
+herdr-web-ui
+herdr/sessions/
+herdr/session-snapshots/
+herdr/plugins/.tmp-install-*/

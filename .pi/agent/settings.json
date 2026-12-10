@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.5.2",
   "theme": "max",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.1-sol",
@@ -22,10 +22,22 @@
       "skills": [],
       "prompts": [],
       "themes": []
-    }
+    },
+    "../../.coco/cmd/agents/pi"
   ],
   "hideThinkingBlock": false,
   "terminal": {
     "showTerminalProgress": false
+  },
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
+    "{\"source\":\"npm:pi-advisor\",\"scope\":\"user\"}": "0.3.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.88.1",
+    "{\"source\":\"npm:pi-cc-extensions\",\"scope\":\"user\"}": "1.0.20"
+  },
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 4096,
+    "keepRecentTokens": 8000
   }
 }

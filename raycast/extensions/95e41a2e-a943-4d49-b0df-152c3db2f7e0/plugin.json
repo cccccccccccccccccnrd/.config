@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "visual-studio-code",
+  "description": "Open recent projects in VS Code, Cursor, Windsurf, VSCodium and other compatible editors, run Command Palette commands, and manage extensions.",
+  "author": {
+    "name": "thomas"
+  },
+  "license": "MIT",
+  "keywords": [
+    "vscode",
+    "antigravity",
+    "bob",
+    "cursor",
+    "codium",
+    "kiro",
+    "positron",
+    "devin",
+    "windsurf",
+    "trae",
+    "trae-cn",
+    "lingma"
+  ]
+}

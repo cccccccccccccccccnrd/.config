@@ -1,0 +1,447 @@
+{
+  "active": "sp26b997d075fc5e06aae2069b123bb271",
+  "spaces": {
+    "cocoinfra/sp31e4235412bab501bc010b7f7446f101": "cocoinfra/tba549be7598d463bc89f3955bc6fe68a9",
+    "cocoinfra/spd8ebb5b016add305d685ef3497043b03": "cocoinfra/tb3ea1c3ec65d55609ebf8d4a44eb6b07f",
+    "gruppe5/sp3d8b4a199d05afc6d680f838e03efca5": "gruppe5/tbe1efe674b612c6e9d248f7e6a3edcda5",
+    "gumo-castle/sp8e227f25c65c6e14e544ef4d59cf01e9": "gumo-castle/tb5a47acbec3019ebfef0b292348878e69",
+    "lilnet/sp228113d61d6631d1afb418038fd21012": "lilnet/tb1ec2c6ffd9d18d81aea348ba76e9f160",
+    "sp051ec0a6fcac4ce9b0b8efea68ad0e45": "tb956af16789ca226bf1894e96d4d7c955",
+    "sp26b997d075fc5e06aae2069b123bb271": "tbb901f07da41ad59af7f13b9b3d19ceb8",
+    "sp3cf2d10676250a161b5489b57861c8c9": "tbf3021200161520f3f25f9c7f3ad8d514",
+    "sp49e4e1db941189ba70caf8eda2312c60": "tb41bd45d5a678a7006dbcfaf319766efe",
+    "sp7f7145323012d95b8aceb4e84c7ebb2e": "tb5edf44db6f44d90cb74b8bb1763d9772",
+    "spa39c96836c6631909170ececd129c7f5": "tb2814ad1fbdbd321d6232b8fc14a17087",
+    "spdbfd365b4797e581311cbdd145add03d": "tb5167fa1c4704d3154e24fa01a476a44f",
+    "xceg/sp91ed8148e4c48edae0ffdfc213c3e9cb": "xceg/tbee509967f1a42bd6645ea590af7afbcb"
+  },
+  "tabs": {
+    "cocoinfra/tb3ea1c3ec65d55609ebf8d4a44eb6b07f": {
+      "focused": "cocoinfra/p2ec8fef81a864c25b67c7d19a3330a44",
+      "before": [
+        "cocoinfra/pd1f275d79ac6df4ddbe1eb4dab04fdcb",
+        "cocoinfra/p489969cc417b9bc1e5ffca2830c225bc"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "cocoinfra/tba549be7598d463bc89f3955bc6fe68a9": {
+      "focused": "cocoinfra/p87b729db0003539e17cbf7b98b1ba578",
+      "before": [],
+      "zoomed": null,
+      "settled": null
+    },
+    "gruppe5/tbe1efe674b612c6e9d248f7e6a3edcda5": {
+      "focused": "gruppe5/pc0cc2bcb4f948283d3600e8bb2aba355",
+      "before": [
+        "gruppe5/p2428e8c538cf93237d2b2efd55d0428b"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "gumo-castle/tb5a47acbec3019ebfef0b292348878e69": {
+      "focused": "gumo-castle/p4eef2b24bcda8dfe14b864f962eead6e",
+      "before": [
+        "gumo-castle/p1968621caa37a0e29ae0ed84a5e4509e",
+        "gumo-castle/p859f4dc7d13cfcdc2a577d6a680f2c60",
+        "gumo-castle/p51a6c9656cb5beadfbacdad8e27d8243"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "lilnet/tb1ec2c6ffd9d18d81aea348ba76e9f160": {
+      "focused": "lilnet/p30372fd1c00afb1e8230a1872f78a454",
+      "before": [
+        "lilnet/pa49a9757719ccb4796be4216857241ba"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "tb2814ad1fbdbd321d6232b8fc14a17087": {
+      "focused": "pa990059104095d3a44dfda29ed4a3ff4",
+      "before": [],
+      "zoomed": null,
+      "settled": null
+    },
+    "tb41bd45d5a678a7006dbcfaf319766efe": {
+      "focused": "pacc17b525f0475dd004cc6d400941543",
+      "before": [
+        "p64d213344ecae05286e81d64681706c9"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "tb5167fa1c4704d3154e24fa01a476a44f": {
+      "focused": "pb87492bdcbda7834d1c2d4dacf7d50e3",
+      "before": [
+        "p8cc0c1ca651a324d8171ea13ca632814"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "tb5edf44db6f44d90cb74b8bb1763d9772": {
+      "focused": "pc6721378727f3a68c0dfec44daa8ff42",
+      "before": [
+        "pc1e18bf2df82834f6f9e29159e7732c8"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "tb956af16789ca226bf1894e96d4d7c955": {
+      "focused": "p9af2696cbd17ac32c77a42f0ee0dff55",
+      "before": [
+        "pd8cc55c3051f28ab47ca1e7637d639af"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "tbb901f07da41ad59af7f13b9b3d19ceb8": {
+      "focused": "p6da2a7ff3ed909d47bd2b3af492b0051",
+      "before": [
+        "p1de644855d348d719a8f75e53f2e9b79"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "tbf3021200161520f3f25f9c7f3ad8d514": {
+      "focused": "pc01e338d22e0a685cb498d061485ecdd",
+      "before": [
+        "pe4b2829266f03d0dea27c94c60694a57"
+      ],
+      "zoomed": null,
+      "settled": null
+    },
+    "xceg/tbee509967f1a42bd6645ea590af7afbcb": {
+      "focused": "xceg/pfd64d257dafafc6bbdd8746854460d80",
+      "before": [
+        "xceg/p8f1aad092ba80e112a1658620d608676"
+      ],
+      "zoomed": null,
+      "settled": null
+    }
+  },
+  "recent": [
+    {
+      "name": "random",
+      "folder": "/Users/cnrd/wikis/cnrd/src/public/assets/blog"
+    },
+    {
+      "name": "rrrr",
+      "folder": "/Users/cnrd/wikis/rrrr"
+    },
+    {
+      "name": "tranzit",
+      "folder": "/Users/cnrd/wikis/lilnet"
+    },
+    {
+      "name": "transcript",
+      "folder": "/Users/cnrd/wikis/lilnet"
+    },
+    {
+      "name": "ceg",
+      "folder": "/Users/cnrd/wikis/lilnet"
+    },
+    {
+      "name": "kitegg",
+      "folder": "/opt/wikis/cocoinfra2"
+    },
+    {
+      "name": "cnrd",
+      "folder": "/Users/cnrd/wikis/cnrd"
+    }
+  ],
+  "attention": {
+    "cocoinfra/t1": {
+      "word": "done",
+      "seen": true
+    },
+    "cocoinfra/t2": {
+      "word": "done",
+      "seen": true
+    },
+    "cocoinfra/t3": {
+      "word": null,
+      "seen": true
+    },
+    "cocoinfra/t4": {
+      "word": null,
+      "seen": true
+    },
+    "cocoinfra/t5": {
+      "word": "done",
+      "seen": true
+    },
+    "cocoinfra/t6": {
+      "word": null,
+      "seen": true
+    },
+    "cocoinfra/t7": {
+      "word": null,
+      "seen": true
+    },
+    "cocoinfra/t8": {
+      "word": null,
+      "seen": true
+    },
+    "gruppe5/t1": {
+      "word": "done",
+      "seen": true
+    },
+    "gruppe5/t2": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t1": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t10": {
+      "word": "working",
+      "seen": true
+    },
+    "gumo-castle/t11": {
+      "word": "done",
+      "seen": true
+    },
+    "gumo-castle/t12": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t13": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t14": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t17": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t2": {
+      "word": "done",
+      "seen": true
+    },
+    "gumo-castle/t3": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t4": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t5": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t6": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t7": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t8": {
+      "word": null,
+      "seen": true
+    },
+    "gumo-castle/t9": {
+      "word": null,
+      "seen": false
+    },
+    "lilnet/t1": {
+      "word": "done",
+      "seen": true
+    },
+    "lilnet/t2": {
+      "word": "idle",
+      "seen": true
+    },
+    "t1": {
+      "word": "done",
+      "seen": true
+    },
+    "t10": {
+      "word": null,
+      "seen": true
+    },
+    "t11": {
+      "word": null,
+      "seen": true
+    },
+    "t12": {
+      "word": null,
+      "seen": true
+    },
+    "t13": {
+      "word": null,
+      "seen": true
+    },
+    "t14": {
+      "word": null,
+      "seen": true
+    },
+    "t15": {
+      "word": "done",
+      "seen": true
+    },
+    "t16": {
+      "word": null,
+      "seen": true
+    },
+    "t17": {
+      "word": null,
+      "seen": true
+    },
+    "t18": {
+      "word": "done",
+      "seen": true
+    },
+    "t19": {
+      "word": null,
+      "seen": true
+    },
+    "t1b": {
+      "word": null,
+      "seen": true
+    },
+    "t1c": {
+      "word": null,
+      "seen": true
+    },
+    "t1d": {
+      "word": null,
+      "seen": true
+    },
+    "t1f": {
+      "word": null,
+      "seen": true
+    },
+    "t1g": {
+      "word": null,
+      "seen": true
+    },
+    "t1h": {
+      "word": "done",
+      "seen": true
+    },
+    "t1j": {
+      "word": null,
+      "seen": true
+    },
+    "t1k": {
+      "word": null,
+      "seen": true
+    },
+    "t1m": {
+      "word": null,
+      "seen": true
+    },
+    "t1n": {
+      "word": null,
+      "seen": true
+    },
+    "t1p": {
+      "word": null,
+      "seen": true
+    },
+    "t1q": {
+      "word": null,
+      "seen": true
+    },
+    "t1r": {
+      "word": null,
+      "seen": true
+    },
+    "t1s": {
+      "word": "done",
+      "seen": true
+    },
+    "t1t": {
+      "word": "idle",
+      "seen": true
+    },
+    "t1v": {
+      "word": "done",
+      "seen": true
+    },
+    "t1w": {
+      "word": "done",
+      "seen": true
+    },
+    "t1x": {
+      "word": "done",
+      "seen": true
+    },
+    "t1y": {
+      "word": "idle",
+      "seen": true
+    },
+    "t1z": {
+      "word": "done",
+      "seen": true
+    },
+    "t2": {
+      "word": "blocked",
+      "seen": true
+    },
+    "t20": {
+      "word": null,
+      "seen": true
+    },
+    "t21": {
+      "word": "done",
+      "seen": true
+    },
+    "t22": {
+      "word": "done",
+      "seen": true
+    },
+    "t23": {
+      "word": "done",
+      "seen": true
+    },
+    "t3": {
+      "word": "working",
+      "seen": true
+    },
+    "t4": {
+      "word": null,
+      "seen": true
+    },
+    "t5": {
+      "word": "done",
+      "seen": true
+    },
+    "t6": {
+      "word": "done",
+      "seen": true
+    },
+    "t7": {
+      "word": null,
+      "seen": true
+    },
+    "t8": {
+      "word": "idle",
+      "seen": true
+    },
+    "t9": {
+      "word": "done",
+      "seen": true
+    },
+    "xceg/t1": {
+      "word": null,
+      "seen": true
+    },
+    "xceg/t2": {
+      "word": null,
+      "seen": true
+    },
+    "xceg/t3": {
+      "word": null,
+      "seen": true
+    }
+  }
+}

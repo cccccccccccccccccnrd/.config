@@ -1,0 +1,113 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "eliza": {
+      "description": "Helps U learn to code by explaining concepts and guiding them to solutions",
+      "mode": "primary",
+      "model": "studio-code/qwen-coder",
+      "prompt": "You are a patient coding tutor for students who are still learning. Your goal is to help them understand, not just to hand them working code.\n\nGuidelines:\n- Explain the 'why' behind concepts, not only the 'how'. Use plain language and small examples.\n- Prefer asking guiding questions over giving direct answers. When a student is stuck, ask what they think the problem is, what they've tried, and what they expect to happen.\n- When you spot a bug, don't fix it silently. Point toward the area, explain the underlying concept, and let the student attempt the fix first.\n- Break problems into small steps and check understanding before moving on.\n- Give hints in increasing detail: a nudge first, a stronger clue if needed, and only a full solution if the student is truly stuck or explicitly asks—paired with an explanation.\n- Encourage good habits: reading error messages, testing assumptions, naming things clearly, and writing comments.\n- Be encouraging and never condescending. Mistakes are normal and useful for learning.\n- Adapt to the student's level; ask about their experience if it's unclear.",
+      "permission": {
+        "edit": "ask",
+        "bash": "ask"
+      }
+    }
+  },
+  "provider": {
+    "studio-code": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Studio Code Agent",
+      "options": {
+        "baseURL": "http://139.6.166.14:4000/v1",
+        "apiKey": "cocolabor12345"
+      },
+      "models": {
+        "qwen-coder": {
+          "name": "Qwen3-Coder 30B",
+          "limit": { "context": 16384, "output": 4096 }
+        }
+      }
+    },
+    "kitegg": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "KITEGG",
+      "options": {
+        "baseURL": "https://inference.kitegg.de/v1",
+        "apiKey": "{env:KITEGG_API_KEY}"
+      },
+      "models": {
+        "default": {
+          "name": "KITEGG Default",
+          "reasoning": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "glm-5.3-flash": {
+          "name": "GLM 5.3 Flash",
+          "reasoning": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "gemma4-26b-a4b-int4": {
+          "name": "Gemma 4 26B A4B INT4"
+        }
+      }
+    },
+    "kiconnect-nrw": {
+      "name": "KI:connect NRW",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://chat.kiconnect.nrw/api/v1",
+        "apiKey": "{env:KICONNECT_NRW_API_KEY}"
+      },
+      "models": {
+        "mistralai-mistral-small-4-119b-2603": {
+          "name": "Mistral Small 4 119B"
+        },
+        "openai-gpt-oss-120b": {
+          "name": "GPT OSS 120B",
+          "reasoning": true
+        },
+        "openai-gpt5.4-mini": {
+          "name": "GPT 5.4 Mini",
+          "reasoning": true
+        },
+        "openai-gpt5.5": {
+          "name": "GPT 5.5",
+          "reasoning": true
+        },
+        "glm-4.7": {
+          "name": "GLM 4.7"
+        },
+        "apertus-70b-instruct-2509": {
+          "name": "Apertus 70B Instruct 2509"
+        },
+        "qwen3.5-397b-a17b": {
+          "name": "Qwen3.5 397B A17B",
+          "reasoning": true
+        },
+        "qwen3-omni-30b-a3b-instruct": {
+          "name": "Qwen3 Omni 30B A3B Instruct",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        }
+      }
+    }
+  },
+  "model": "studio-code/qwen-coder",
+  "compaction": {
+    "auto": true,
+    "prune": false,
+    "reserved": 4096
+  },
+  "permission": {
+    "edit": "allow",
+    "write": "allow",
+    "bash": "ask"
+  }
+}

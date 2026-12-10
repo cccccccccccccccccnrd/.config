@@ -1,0 +1,25 @@
+# Herdr UI overrides. Saved changes reload automatically.
+# Unset keys inherit config-gpui.toml; tables merge key by key.
+
+# New installs start with the roomy rounded sidebar. Remove this line for
+# the managed default, or pick another layout listed in config-gpui.toml.
+layout = "comfortable"
+contrast = "standard"
+theme = "Detuned"
+
+[tabs]
+family = "Comic Code"
+
+[sidebar]
+family = "Comic Code"
+
+[terminal]
+family = "Comic Code"
+size = 12.0
+
+[backdrop]
+opacity = 1.0
+
+[code]
+license_accepted = true
+port = 54309
