@@ -13,7 +13,7 @@ let currentMessageActualTokens = 0;
 let requestRender: (() => void) | undefined;
 let currentModel: any;
 let currentThinkingLevel = "off";
-let lastRunText = "⋆. 𐙚˚";
+let lastRunText = "idle";
 let subscriptionUsageText: string | undefined;
 let subscriptionProvider: string | undefined;
 let subscriptionLastFetched = 0;
@@ -66,10 +66,6 @@ function formatTokens(count: number): string {
 	if (count < 1000000) return `${Math.round(count / 1000)}k`;
 	if (count < 10000000) return `${(count / 1000000).toFixed(1)}M`;
 	return `${Math.round(count / 1000000)}M`;
-}
-
-function sanitizeStatusText(text: string): string {
-	return text.replace(/[\r\n\t]/g, " ").replace(/ +/g, " ").trim();
 }
 
 function stripAnsi(text: string): string {
@@ -151,7 +147,7 @@ function usageFamily(provider: string): "codex" | "anthropic" | undefined {
 
 function providerUsageLabel(provider: string): string {
 	const index = provider.match(/-account-(\d+)$/)?.[1];
-	if (provider.startsWith("openai-codex")) return index ? `codex a${index}` : "codex";
+	if (provider.startsWith("openai-codex")) return index ? `Codex A${index}` : "Codex";
 	if (provider.startsWith("anthropic")) return index ? `Claude A${index}` : "Claude";
 	return provider;
 }
@@ -340,13 +336,13 @@ function sessionUsageText(ctx: any, model: any): string {
 	const contextPercent = contextUsage?.percent !== null ? contextPercentValue.toFixed(1) : "?";
 	const contextDisplay =
 		contextPercent === "?"
-			? `?/${formatTokens(contextWindow)}`
-			: `${contextPercent}%/${formatTokens(contextWindow)}`;
+			? `ctx?/${formatTokens(contextWindow)}`
+			: `ctx${contextPercent}%/${formatTokens(contextWindow)}`;
 
 	return [
 		`↑${formatTokens(totalInput)}`,
 		`↓${formatTokens(totalOutput)}`,
-		`$${totalCost.toFixed(1)}`,
+		`$${totalCost.toFixed(3)}`,
 		contextDisplay,
 	].join(" ");
 }
@@ -387,6 +383,8 @@ export default function (pi: ExtensionAPI) {
 					const sessionName = (ctx.sessionManager as any).getSessionName?.();
 					if (sessionName) cwdText += ` ${sessionName}`;
 
+					const lines = [lineWithRightSide(usageText, cwdText, width)];
+
 					let modelText = model?.id || "no-model";
 					if (model?.reasoning) {
 						modelText += currentThinkingLevel === "off" ? " thinking off" : ` ${currentThinkingLevel}`;
@@ -394,18 +392,7 @@ export default function (pi: ExtensionAPI) {
 					if (footerData.getAvailableProviderCount() > 1 && model) {
 						modelText = `(${model.provider}) ${modelText}`;
 					}
-
-					const lines = [lineWithRightSide(elapsedText(), modelText, width)];
-					lines.push(lineWithRightSide(usageText, cwdText, width));
-
-					const statuses = footerData.getExtensionStatuses();
-					if (statuses.size > 0) {
-						const statusLine = Array.from(statuses.entries())
-							.sort(([a], [b]) => a.localeCompare(b))
-							.map(([, text]) => sanitizeStatusText(text))
-							.join(" ");
-						lines.push(truncatePlain(statusLine, width));
-					}
+					lines.push(lineWithRightSide(elapsedText(), modelText, width));
 
 					return lines;
 				},
