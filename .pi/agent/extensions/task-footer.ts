@@ -173,7 +173,7 @@ function formatSubscriptionUsage(snapshot: UsageSnapshot, now = Date.now()): str
 	const parts = [providerUsageLabel(snapshot.provider)];
 	for (const window of [snapshot.primary, snapshot.secondary]) {
 		if (!window) continue;
-		parts.push(`${window.name} ${remainingPercent(window)}%/${formatResetDuration(window.resetAt, now)}`);
+		parts.push(`${window.name === "5h" ? "" : "7d "}${remainingPercent(window)}%/${formatResetDuration(window.resetAt, now)}`);
 	}
 	return parts.join(" ");
 }
@@ -336,8 +336,8 @@ function sessionUsageText(ctx: any, model: any): string {
 	const contextPercent = contextUsage?.percent !== null ? contextPercentValue.toFixed(1) : "?";
 	const contextDisplay =
 		contextPercent === "?"
-			? `ctx?/${formatTokens(contextWindow)}`
-			: `ctx${contextPercent}%/${formatTokens(contextWindow)}`;
+			? `?/${formatTokens(contextWindow)}`
+			: `${contextPercent}%/${formatTokens(contextWindow)}`;
 
 	return [
 		`↑${formatTokens(totalInput)}`,
@@ -394,7 +394,7 @@ export default function (pi: ExtensionAPI) {
 					}
 					lines.push(lineWithRightSide(elapsedText(), modelText, width));
 
-					return lines;
+					return lines.map((line) => line.toLowerCase());
 				},
 			};
 		});
