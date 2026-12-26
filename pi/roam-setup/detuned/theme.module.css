@@ -68,7 +68,7 @@
 
 :root.detuned [data-title-bar] [data-account],
 :root.detuned [data-title-bar] [data-account] span {
-  color: #50b7d9 !important;
+  color: #fff !important;
 }
 
 /* Chat links, including visited URLs and inline code links. */
@@ -79,4 +79,58 @@
 }
 :root.detuned :is([data-transcript-markdown], [data-transcript-user], [data-transcript-answer]) :is(a[href], [role="link"]) :is(code, span) {
   color: #fff !important;
+}
+
+/* v0 map glass: a soft panel sheen and a split reflection on the controls. */
+:root.detuned [data-composer-field] {
+  --composer-radius: 12px;
+  --composer-border: 1px;
+  --map-edge: rgb(255 255 255 / 16%);
+  --map-sheen: linear-gradient(180deg, rgb(255 255 255 / 6%), transparent 35%, rgb(0 0 255 / 4%));
+  --map-gloss: linear-gradient(180deg, rgb(255 255 255 / 22%), rgb(255 255 255 / 6%) 48%, transparent 52%, rgb(255 255 255 / 4%));
+  background: var(--map-sheen), rgb(40 40 80 / 10%);
+  border: 1px solid var(--map-edge);
+  border-radius: var(--composer-radius);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 0 2em rgb(0 0 255 / 7%);
+  color: #fff;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+:root.detuned [data-composer-field]:focus-within {
+  border-color: rgb(255 255 255 / 50%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 0 1em rgb(0 0 255 / 18%);
+}
+:root.detuned [data-composer-field] [data-message] {
+  background: transparent;
+  color: #fff;
+  caret-color: #fff;
+}
+:root.detuned [data-composer-field] :is([data-composer-send], [data-composer-attach]) {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 26px;
+  block-size: 26px;
+  min-inline-size: 26px;
+  min-block-size: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--map-edge);
+  background: var(--map-gloss), rgb(120 120 170 / 10%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), 0 1px 2px rgb(0 0 0 / 35%);
+  color: #fff;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+:root.detuned [data-composer-field] :is([data-composer-send], [data-composer-attach]) svg {
+  color: #fff !important;
+  inline-size: 16px;
+  block-size: 16px;
+}
+:root.detuned [data-composer-field] :is([data-composer-send], [data-composer-attach]):is(:hover, :focus-visible):not(:disabled) {
+  border-color: rgb(255 255 255 / 50%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 30%), 0 0 1em rgb(255 255 255 / 10%), 0 1px 2px rgb(0 0 0 / 50%);
+}
+:root.detuned [data-composer-field] :is([data-composer-send], [data-composer-attach]):active:not(:disabled) {
+  background: rgb(40 40 40 / 20%);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 40%);
 }
