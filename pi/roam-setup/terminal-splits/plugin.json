@@ -1,0 +1,7 @@
+{
+  "name": "cnrd.terminal-splits",
+  "title": "Multi termi",
+  "version": "1.0.0",
+  "description": "Independent, resizable shells beside chat. Split right with Cmd+D or down with Cmd+Shift+D.",
+  "requires": ["pi.terminals", "pi.transcript", "pi.coding"]
+}

@@ -1,0 +1,72 @@
+
+:root.detuned {
+ font-size:var(--detuned-zoom,100%);
+ --detuned-size: .875rem;
+ --comic: 'Comic Code', ui-monospace, monospace;
+ --semantic-font-family-code:var(--comic);
+ --semantic-font-family-ui:var(--comic);
+ --semantic-font-family-prose:var(--comic);
+ --semantic-typography-code-secondary:400 var(--detuned-size)/1.2 var(--comic);
+ font-variant-ligatures:none;
+}
+:root.detuned.detuned {
+ color-scheme:dark;
+ --semantic-color-background-canvas:#000;
+ --semantic-color-background-surface:#090909;
+ --semantic-color-background-fill-secondary:#171717;
+ --semantic-color-background-fill-secondary-hover:#242424;
+ --semantic-color-background-fill-selected:#3b4a5e;
+ --semantic-color-background-fill-ghost-hover:#171717;
+ --semantic-color-background-fill-primary:#c7c7c7;
+ --semantic-color-text-on-primary-fill:#000;
+ --semantic-color-text-primary:#c7c7c7;
+ --semantic-color-text-secondary:#999;
+ --semantic-color-text-link:#50b7d9;
+ --semantic-color-text-negative:#fe4386;
+ --semantic-color-text-positive:#a6e32d;
+ --semantic-color-text-warning:#e6da73;
+ --semantic-color-border-primary:#383838;
+ --semantic-color-border-secondary:#212121;
+ --semantic-color-border-edge:#171717;
+}
+:root.detuned.detuned ::selection {background:#3b4a5e;color:#fff}
+:root.detuned.detuned [style*="--term-bg"] {--term-selection:#3b4a5e!important}
+
+:root.detuned body, :root.detuned :is(button,input,textarea,select,pre,code,kbd,samp) {font-family:var(--comic)}
+:root.detuned [data-terminal-screen] {font-family:var(--comic);font-size:var(--detuned-size);font-variant-ligatures:none}
+
+/* One rem-relative size, including top-bar buttons and popovers.
+   Preserve the root zoom, icon geometry and typeset math. */
+:root.detuned body,
+:root.detuned body :where(*):not(svg, svg *, math, math *, [class~="katex"], [class~="katex"] *, script, style, template),
+:root.detuned body ::placeholder {
+ font-size: var(--detuned-size) !important;
+}
+
+/* Keep conversation titles identical to body text, even in the current row.
+   Important layer order is reversed: reset precedes the component library. */
+@layer reset {
+ :root.detuned [data-coding-rail] [data-coding-row-name],
+ :root.detuned [data-coding-row-name],
+ :root.detuned [data-coding-row] {
+  font-family: var(--comic) !important;
+  font-size: var(--detuned-size) !important;
+  font-weight: 400 !important;
+  font-size-adjust: none !important;
+  letter-spacing: normal !important;
+  -webkit-text-size-adjust: 100%;
+ }
+}
+
+:root.detuned [data-coding-pi-mark],
+:root.detuned [data-coding-pi-mark] svg {
+  color: #fff !important;
+}
+:root.detuned [data-coding-pi-mark] svg {
+  filter: brightness(0) invert(1);
+}
+
+:root.detuned [data-title-bar] [data-account],
+:root.detuned [data-title-bar] [data-account] span {
+  color: #50b7d9 !important;
+}

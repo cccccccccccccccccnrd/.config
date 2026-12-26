@@ -1,0 +1,42 @@
+[
+  {
+    "name": "admin/fin",
+    "folder": "~/wikis/cnrd"
+  },
+  {
+    "name": "local/blog",
+    "folder": "~/wikis/lilnet"
+  },
+  {
+    "name": "v0",
+    "folder": "~/wikis/yt0"
+  },
+  {
+    "name": "ceg",
+    "folder": "~/wikis/cnrd/src/public/assets/blog"
+  },
+  {
+    "name": "e2",
+    "folder": "~/wikis/e2"
+  },
+  {
+    "name": "coco",
+    "folder": "~"
+  },
+  {
+    "name": "refactor",
+    "folder": "~/wikis/yt0"
+  },
+  {
+    "name": "kitegg",
+    "folder": "~"
+  },
+  {
+    "name": "y",
+    "folder": "~"
+  },
+  {
+    "name": "syN Vel",
+    "folder": "~"
+  }
+]

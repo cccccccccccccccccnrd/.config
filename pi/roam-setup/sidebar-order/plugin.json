@@ -1,0 +1,7 @@
+{
+  "name": "cnrd.sidebar-order",
+  "version": "1.0.0",
+  "title": "Machine sidebar",
+  "description": "Collapsible machine groups, draggable projects and machine order in Coding.",
+  "requires": ["pi.coding", "pi.sessions", "pi.environments"]
+}

@@ -1,0 +1,26 @@
+# Pi Roam — cnrd
+
+## Fresh Mac
+
+1. Copy this directory to `~/.config/pi/roam-setup/` (or check out the dotfiles). Install Pi Roam and sign in as the owner. Install Comic Code locally from your licensed copy; otherwise a monospace fallback is used.
+2. In **Plugins → Add plugin**, add the local folder `~/.config/pi/roam-setup/detuned` (use the full path if needed). Alternatively, with the CLI installed, run `pi-roam plugin install "$HOME/.config/pi/roam-setup/detuned"`. Do this once, not both. The current Mac already uses this folder directly.
+3. Set Appearance to Dark or System. The plugin matches the original account ID or an owner named `Cnrd`; if your profile has a different name, change `me.name`'s comparison in `detuned/web.tsx` before installing. cnrd overrides the palette even with Light selected. Disable the plugin to restore the stock appearance.
+4. On Mac, use Cmd-minus / Cmd-plus for 2 percentage point changes; Cmd-0 returns to the zoom captured the first time this version runs. The baseline and current zoom are saved per browser, not in this repo. A fresh install with no saved zoom starts at 96% (two 2-point steps below 100%). The shared text size is `--detuned-size` in `detuned/theme.module.css`.
+
+## Optional projects
+
+`projects.json` lists the original ten local Herdr mappings. Copy or clone the actual working folders separately. Review the mappings (four use your entire home directory), then ask Pi Roam in Global:
+
+> Read ~/.config/pi/roam-setup/projects.json. Expand ~ to my home. Create missing private Coding projects on This device with these names and existing folders. Skip missing folders and report name conflicts. Ask for temporary access if needed. Do not copy any data.
+
+This is not a Pi database backup. No credentials, SSH connections, sessions, provider logins, font files or working files are included. Add remote machines in Settings separately. Only install plugin source you trust. After editing a registered plugin, apply the changes from Pi Roam.
+
+## Machine sidebar and Multi termi
+
+Install `sidebar-order` and `terminal-splits` as separate local sources in Plugins, just like cnrd. Both can also run without the theme. They apply to the Pi's Coding app; order, folds and splits are saved per person and browser. Machine membership comes from each project's session defaults. The plugins do not move folders, change project settings or connect to a new host.
+
+- Drag top-level project names within a machine, or drag machine headers to reorder groups. Option + ↑ / ↓ moves a focused row. Click a machine header to collapse it. Empty machines show immediately. Use + New project… and choose that machine in the location picker.
+- Inside a session, use the + next to Chat → Direct (Inter)action. Start a terminal or use the latest existing one. ⌘D adds a shell at the right, ⌘⇧D below. New shells use the session location. ⌘⌥L toggles the native terminal picker for new shells, existing terminals and other machines.
+- Drag the divider to resize, double-click to halve, or use the arrow keys on a focused divider. Up to 16 tiles per session. ⌘⌥X closes the focused split, not the process; the native terminal list's kill button ends a process. To move the whole grid beside or below Chat, drag the Direct (Inter)action tab to that edge.
+- The sidebar uses Roam's project row markup and the grid uses the installed Terminals view's New control. If a Roam update changes those hooks, switch off the affected plugin and use stock Coding or Terminals until updated.
+- When a shell exits, its split closes automatically. The last pane stays open for the exit status and restart action.
