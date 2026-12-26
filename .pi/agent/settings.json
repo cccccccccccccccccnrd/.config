@@ -3,7 +3,7 @@
   "theme": "max",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.1-sol",
-  "defaultThinkingLevel": "high",
+  "defaultThinkingLevel": "medium",
   "editorPaddingX": 1,
   "showHardwareCursor": true,
   "packages": [
