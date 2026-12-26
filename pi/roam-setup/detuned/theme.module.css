@@ -70,3 +70,13 @@
 :root.detuned [data-title-bar] [data-account] span {
   color: #50b7d9 !important;
 }
+
+/* Chat links, including visited URLs and inline code links. */
+:root.detuned :is([data-transcript-markdown], [data-transcript-user], [data-transcript-answer]) :is(a[href], [role="link"]) {
+  color: #fff !important;
+  text-decoration-line: underline !important;
+  text-decoration-color: currentColor !important;
+}
+:root.detuned :is([data-transcript-markdown], [data-transcript-user], [data-transcript-answer]) :is(a[href], [role="link"]) :is(code, span) {
+  color: #fff !important;
+}
