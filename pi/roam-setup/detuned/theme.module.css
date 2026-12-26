@@ -140,3 +140,29 @@
   padding-inline: var(--composer-indent, 8px);
   padding-block-end: var(--composer-indent, 8px);
 }
+
+/* A white block in the focused prompt. Native selection and IME keep their own caret. */
+:root.detuned [data-composer-field][data-cnrd-caret] [data-message]:focus {
+  caret-color: transparent !important;
+}
+:root.detuned [data-composer-field][data-cnrd-caret]::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  top: var(--caret-y);
+  left: var(--caret-x);
+  width: 1ch;
+  height: var(--caret-height);
+  font-family: var(--comic);
+  font-size: var(--detuned-size);
+  background: #fff;
+  mix-blend-mode: difference;
+  animation: blockBlinkA 1.1s step-end infinite;
+}
+:root.detuned [data-composer-field][data-cnrd-caret='b']::after { animation-name: blockBlinkB; }
+@keyframes blockBlinkA { 0%, 100% { opacity: 1; } 55% { opacity: 0; } }
+@keyframes blockBlinkB { 0%, 100% { opacity: 1; } 55% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  :root.detuned [data-composer-field][data-cnrd-caret]::after { animation: none; }
+}

@@ -1,3 +1,4 @@
+import {blockCaret} from './caret.ts';
 import styles from './theme.module.css';
 import {defineFacet,PI_WORKSPACE,type KindName} from '@earendil-works/pi-roam/v1';
 import {pageHold,useMe,AddThing,useWorkspace} from '@earendil-works/pi-roam/v1/web';
@@ -9,6 +10,7 @@ function Detuned(){
   if(!active)return;
   const root=document.documentElement;
   root.classList.add(styles.detuned);
+  const removeCaret=blockCaret();
   const native='pi-roam.chrome.text-size';
   const fine='cnrd.detuned.zoom-percent';
   const prop='--detuned-zoom';
@@ -65,6 +67,7 @@ function Detuned(){
    window.removeEventListener('storage',sync);
    window.removeEventListener('keydown',resize,true);
    root.style.removeProperty(prop);
+   removeCaret();
    root.classList.remove(styles.detuned);
   };
  },[active]);
