@@ -8,6 +8,8 @@ export function blockCaret() {
     composing = false,
     restart = true;
   const size = new ResizeObserver(() => schedule());
+  // Send, recall and draft restoration can replace text without an input event.
+  const edits = new MutationObserver(() => schedule());
   function clear() {
     if (!field) return;
     field.removeAttribute("data-cnrd-caret");
@@ -21,13 +23,19 @@ export function blockCaret() {
     if (editor !== el) {
       clear();
       size.disconnect();
+      edits.disconnect();
       composing = false;
       editor = el instanceof HTMLElement && el.matches(selector) ? el : null;
-      if (editor) size.observe(editor);
+      if (editor) {
+        size.observe(editor);
+        edits.observe(editor, { childList: true, subtree: true, characterData: true,
+          attributes: true, attributeFilter: ["data-empty", "data-chip-armed"] });
+      }
     }
     const sel = window.getSelection();
     if (
       !editor ||
+      editor.hasAttribute("data-empty") ||
       !document.hasFocus() ||
       composing ||
       !sel?.isCollapsed ||
@@ -49,18 +57,11 @@ export function blockCaret() {
       const br = sel.focusNode.childNodes[sel.focusOffset];
       if (br instanceof HTMLBRElement) rect = br.getBoundingClientRect();
     }
-    if (
-      !rect?.height &&
-      !editor.hasAttribute("data-empty") &&
-      editor.textContent
-    )
-      return clear();
-    const x = rect?.height
-      ? rect.left
-      : bounds.left + parseFloat(style.paddingLeft);
-    const y = rect?.height
-      ? rect.top + (rect.height - height) / 2
-      : bounds.top + parseFloat(style.paddingTop) + (line - height) / 2;
+    // An unmeasurable selection is better served by the native caret than
+    // a guessed block at the start of the placeholder.
+    if (!rect?.height) return clear();
+    const x = rect.left;
+    const y = rect.top + (rect.height - height) / 2;
     const pos = box.getBoundingClientRect();
     if (
       !bounds.width ||
@@ -111,6 +112,7 @@ export function blockCaret() {
     for (const name of events) window.removeEventListener(name, schedule, true);
     cancelAnimationFrame(frame);
     size.disconnect();
+    edits.disconnect();
     clear();
   };
 }

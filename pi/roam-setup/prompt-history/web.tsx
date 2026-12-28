@@ -5,9 +5,12 @@ import { useLayoutEffect, useRef, type KeyboardEvent as ReactKey } from 'react';
 
 // Read only this conversation's loaded text, never another person's messages,
 // tool calls, attachments or agent output. Don't create a second prompt store.
-function prompts(input: HTMLElement, conversation: string) {
+function chat(input: HTMLElement, conversation: string) {
   const scope = input.closest('[data-attach-drop]') ?? input.closest('[data-coding-session],[data-transcript-session]');
-  const transcript = scope?.querySelector(`[data-transcript="${CSS.escape(conversation)}"]`);
+  return scope?.querySelector(`[data-transcript="${CSS.escape(conversation)}"]`);
+}
+function prompts(input: HTMLElement, conversation: string) {
+  const transcript = chat(input, conversation);
   if (!transcript) return [];
   return Array.from(transcript.querySelectorAll('[data-transcript-user="own"]'))
     .filter(row => row.closest('[data-transcript]') === transcript)
@@ -22,6 +25,28 @@ function History({where}: ComposerButtonProps) {
   useLayoutEffect(()=>{
     const input = anchor.current?.closest('[data-composer-field]')?.querySelector<HTMLElement>('[data-message]');
     if (!input || !conversation || !where.session) return;
+    // Only jump when a send actually clears this draft. Use the transcript's
+    // own control so it re-enables following as the answer streams in.
+    const field = input.closest('[data-composer-field]')!;
+    let frame = 0;
+    const sent = (e: Event) => {
+      if (input.hasAttribute('data-empty')) return;
+      if (e instanceof KeyboardEvent) {
+        if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 ||
+            input.matches('[data-popup-open],[aria-activedescendant]')) return;
+      } else {
+        const send = e.target instanceof Element && e.target.closest('[data-composer-send],[data-composer-send-as],[data-composer-send-to]');
+        if (!send || (!field.contains(send) && !send.closest('[data-composer-send-menu]'))) return;
+      }
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (input.hasAttribute('data-empty')) {
+          chat(input, conversation)?.querySelector<HTMLButtonElement>('[data-transcript-to-end] button')?.click();
+        }
+      });
+    };
+    input.addEventListener('keydown', sent, true);
+    document.addEventListener('click', sent, true);
     function key(e: KeyboardEvent) {
       if ((e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || e.isComposing || e.keyCode===229 || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || input!.matches('[data-popup-open],[aria-activedescendant],[data-chip-armed]')) return;
       const history=entries.current;
@@ -33,7 +58,13 @@ function History({where}: ComposerButtonProps) {
       if(e.defaultPrevented)e.stopPropagation();
     }
     input.addEventListener('keydown',key,true);
-    return ()=>{input.removeEventListener('keydown',key,true);entries.current.length=0;};
+    return () => {
+      cancelAnimationFrame(frame);
+      input.removeEventListener('keydown', sent, true);
+      document.removeEventListener('click', sent, true);
+      input.removeEventListener('keydown', key, true);
+      entries.current.length = 0;
+    };
   },[conversation,where.session,recall]);
   return <span hidden ref={anchor}/>;
 }

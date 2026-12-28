@@ -142,10 +142,10 @@
 }
 
 /* A silver block in the focused prompt. Native selection and IME keep their own caret. */
-:root.detuned [data-composer-field][data-cnrd-caret] [data-message]:focus {
+:root.detuned [data-composer-field][data-cnrd-caret] [data-message]:focus:not([data-empty]) {
   caret-color: transparent !important;
 }
-:root.detuned [data-composer-field][data-cnrd-caret]::after {
+:root.detuned [data-composer-field][data-cnrd-caret]:has([data-message]:focus:not([data-empty]))::after {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -164,5 +164,5 @@
 @keyframes blockBlinkA { 0%, 100% { opacity: 1; } 55% { opacity: 0; } }
 @keyframes blockBlinkB { 0%, 100% { opacity: 1; } 55% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  :root.detuned [data-composer-field][data-cnrd-caret]::after { animation: none; }
+  :root.detuned [data-composer-field][data-cnrd-caret]:has([data-message]:focus:not([data-empty]))::after { animation: none; }
 }
