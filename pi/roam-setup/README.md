@@ -28,3 +28,7 @@ Install `sidebar-order` and `terminal-splits` as separate local sources in Plugi
 ## Model endpoints
 
 For the default Pi instance, copy `~/.config/pi/server/default/models.json` as well. Export `KITEGG_API_KEY` and `KICONNECT_NRW_API_KEY` in the server user's login shell using a private source outside the dotfiles repo. Roam reads the file live; select `kitegg` or `kiconnect` in the model picker. No API keys are stored in this configuration.
+
+## Prompt history
+
+Install `~/.config/pi/roam-setup/prompt-history` as a local plugin. In a session, ↑ on the first line recalls your own earlier prompts from the loaded conversation. ↓ on the last line moves forward to your unsent draft. Editing a recalled prompt makes it the new draft. Recall is text-only; it does not reattach files or save a separate history on disk.
