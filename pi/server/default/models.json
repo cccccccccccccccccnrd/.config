@@ -1,0 +1,85 @@
+{
+  "providers": {
+    "kitegg": {
+      "name": "KITEGG",
+      "baseUrl": "https://inference.kitegg.de/v1",
+      "api": "openai-completions",
+      "apiKey": "$KITEGG_API_KEY",
+      "models": [
+        {
+          "id": "default",
+          "name": "KITEGG Default",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ]
+        },
+        {
+          "id": "default-text",
+          "name": "KITEGG Default Text",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ]
+        },
+        {
+          "id": "glm-5.3-flash",
+          "name": "GLM 5.3 Flash",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ]
+        },
+        {
+          "id": "gemma4-26b-a4b-int4",
+          "name": "Gemma 4 26B A4B INT4"
+        }
+      ]
+    },
+    "kiconnect": {
+      "name": "KI:connect NRW",
+      "baseUrl": "https://chat.kiconnect.nrw/api/v1",
+      "api": "openai-completions",
+      "apiKey": "$KICONNECT_NRW_API_KEY",
+      "compat": {
+        "supportsStore": false,
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false,
+        "maxTokensField": "max_tokens"
+      },
+      "models": [
+        {
+          "id": "mistralai-mistral-small-4-119b-2603",
+          "name": "Mistral Small 4 119B 2603",
+          "contextWindow": 256000,
+          "maxTokens": 8192
+        },
+        {
+          "id": "openai-gpt-oss-120b",
+          "name": "OpenAI GPT OSS 120B",
+          "contextWindow": 128000,
+          "maxTokens": 8192
+        },
+        {
+          "id": "qwen3-8-27b",
+          "name": "Qwen3 8 27B"
+        },
+        {
+          "id": "openai-gpt-5.6-sol",
+          "name": "OpenAI GPT 5.6 Sol"
+        },
+        {
+          "id": "openai-gpt-5.6-luna",
+          "name": "OpenAI GPT 5.6 Luna"
+        },
+        {
+          "id": "openai-gpt5.6-terra",
+          "name": "OpenAI GPT 5.6 Terra"
+        }
+      ]
+    }
+  }
+}

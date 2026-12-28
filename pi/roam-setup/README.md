@@ -24,3 +24,7 @@ Install `sidebar-order` and `terminal-splits` as separate local sources in Plugi
 - Drag the divider to resize, double-click to halve, or use the arrow keys on a focused divider. Up to 16 tiles per session. ⌘⌥X closes the focused split, not the process; the native terminal list's kill button ends a process. To move the whole grid beside or below Chat, drag the Direct (Inter)action tab to that edge.
 - The sidebar uses Roam's project row markup and the grid uses the installed Terminals view's New control. If a Roam update changes those hooks, switch off the affected plugin and use stock Coding or Terminals until updated.
 - When a shell exits, its split closes automatically. The last pane stays open for the exit status and restart action.
+
+## Model endpoints
+
+For the default Pi instance, copy `~/.config/pi/server/default/models.json` as well. Export `KITEGG_API_KEY` and `KICONNECT_NRW_API_KEY` in the server user's login shell using a private source outside the dotfiles repo. Roam reads the file live; select `kitegg` or `kiconnect` in the model picker. No API keys are stored in this configuration.
