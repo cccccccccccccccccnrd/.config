@@ -33,4 +33,4 @@ For the default Pi instance, copy `~/.config/pi/server/default/models.json` as w
 
 Install `~/.config/pi/roam-setup/prompt-history` as a local plugin. In a session, ↑ on the first line recalls your own earlier prompts from the loaded conversation. ↓ on the last line moves forward to your unsent draft. Editing a recalled prompt makes it the new draft. Recall is text-only; it does not reattach files or save a separate history on disk.
 
-In a Coding session, send `/clear` by itself to open New session in the same project. This starts fresh model context on the next prompt. The previous session stays in the sidebar; nothing is deleted or stopped. The command also appears in `/` suggestions.
+Send `/clear` to hide earlier messages in just the current chat panel. `/unclear` or reopening the panel restores them. Neither command changes the session, model context, prompt recall or stored messages. Both appear in `/` suggestions.

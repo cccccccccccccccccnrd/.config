@@ -2,6 +2,6 @@
   "name": "cnrd.prompt-history",
   "version": "1.0.0",
   "title": "Prompt history",
-  "description": "Recall prompts with arrow keys and start a fresh chat with /clear.",
+  "description": "Recall prompts with arrow keys and clear the current panel with /clear.",
   "requires": ["pi.transcript"]
 }

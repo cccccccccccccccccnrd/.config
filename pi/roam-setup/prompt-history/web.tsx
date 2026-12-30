@@ -20,7 +20,7 @@ function prompts(input: HTMLElement, conversation: string) {
 }
 function History({where}: ComposerButtonProps) {
   const anchor = useRef<HTMLSpanElement>(null);
-  useClear(anchor, where.session);
+  useClear(anchor, where.session, where.conversation);
   const entries = useRef<string[][]>([]);
   const recall = Composer.useRecall(entries.current);
   const conversation = where.conversation;
@@ -30,7 +30,7 @@ function History({where}: ComposerButtonProps) {
     const field = input.closest('[data-composer-field]')!;
     let stop = () => {};
     const sent = (e: Event) => {
-      if (input.textContent?.trim() === "/clear") return;
+      if (["/clear", "/unclear"].includes(input.textContent?.trim() ?? "")) return;
       if (input.hasAttribute('data-empty')) return;
       if (e instanceof KeyboardEvent) {
         if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 ||
