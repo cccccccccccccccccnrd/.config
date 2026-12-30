@@ -1,3 +1,4 @@
+import { clearCompletion, useClear } from './clear.tsx';
 import { Composer } from '@earendil-works/elanor-react';
 import { defineFacet } from '@earendil-works/pi-roam/v1';
 import { composerPart, type ComposerButtonProps } from '@earendil-works/pi-roam/v1/web/transcript';
@@ -19,6 +20,7 @@ function prompts(input: HTMLElement, conversation: string) {
 }
 function History({where}: ComposerButtonProps) {
   const anchor = useRef<HTMLSpanElement>(null);
+  useClear(anchor, where.session);
   const entries = useRef<string[][]>([]);
   const recall = Composer.useRecall(entries.current);
   const conversation = where.conversation;
@@ -28,6 +30,7 @@ function History({where}: ComposerButtonProps) {
     const field = input.closest('[data-composer-field]')!;
     let stop = () => {};
     const sent = (e: Event) => {
+      if (input.textContent?.trim() === "/clear") return;
       if (input.hasAttribute('data-empty')) return;
       if (e instanceof KeyboardEvent) {
         if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 ||
@@ -109,4 +112,4 @@ function History({where}: ComposerButtonProps) {
   },[conversation,where.session,recall]);
   return <span hidden ref={anchor}/>;
 }
-export default defineFacet((_host,self)=>{composerPart(self,{slot:'controls',part:'cnrd.prompt-history.recall',component:History});});
+export default defineFacet((_host,self)=>{clearCompletion(self);composerPart(self,{slot:'controls',part:'cnrd.prompt-history.recall',component:History});});

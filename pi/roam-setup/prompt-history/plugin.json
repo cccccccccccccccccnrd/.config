@@ -2,6 +2,6 @@
   "name": "cnrd.prompt-history",
   "version": "1.0.0",
   "title": "Prompt history",
-  "description": "Recall your own chat prompts with the up and down arrow keys.",
+  "description": "Recall prompts with arrow keys and start a fresh chat with /clear.",
   "requires": ["pi.transcript"]
 }
