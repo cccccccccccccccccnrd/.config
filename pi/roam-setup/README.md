@@ -34,3 +34,9 @@ For the default Pi instance, copy `~/.config/pi/server/default/models.json` as w
 Install `~/.config/pi/roam-setup/prompt-history` as a local plugin. In a session, ↑ on the first line recalls your own earlier prompts from the loaded conversation. ↓ on the last line moves forward to your unsent draft. Editing a recalled prompt makes it the new draft. Recall is text-only; it does not reattach files or save a separate history on disk.
 
 Send `/clear` to hide earlier messages in just the current chat panel. `/unclear` or reopening the panel restores them. Neither command changes the session, model context, prompt recall or stored messages. Both appear in `/` suggestions.
+
+## Side-by-side agents and chat scrolling
+
+Install [Tiles](https://github.com/nwyin/pi-roam-tiles) via Plugins → Add plugin using the reviewed source `git:github.com/nwyin/pi-roam-tiles@0a2730d5729daff63077956604690068ce7ff858` (0.4.0). Option-click a session in the sidebar to open beside, or press ⌘; then Enter for a fresh chat beside. ⌘; then F toggles fill, ⌘; then O keeps just the active tile. Each tile uses a native session frame, including its own terminal panes. Tile layouts are saved on-device.
+
+Install `~/.config/pi/roam-setup/follow-fix` as a local source. This standalone adaptation of [Chat follow fix](https://github.com/vantuh/pi-roam-plugins/tree/877b1835804268a62e27bf72b46b9624b10eaf4e/follow-fix) (MIT, see `follow-fix/LICENSE`) removes the monorepo wrapper dependency and bounds the scroll button lookup to the current chat. It replaces the previous prompt-history scroll workaround. Recheck after Roam upgrades and disable it if native follow is fixed.
